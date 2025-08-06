@@ -1,0 +1,27 @@
+# arquivo: docker-compose.yml
+
+version: '3.8' # Especifica a versão do Docker Compose
+
+services:
+  # Nome do nosso serviço de banco de dados
+  db:
+    image: postgres:14-alpine # Imagem oficial do PostgreSQL, versão 14, leve (alpine)
+    container_name: despesas_db_pg # Nome explícito para o contêiner
+    restart: always # Sempre reiniciar o contêiner se ele parar
+    environment:
+      # Define as credenciais do banco de dados.
+      # O GORM usará essas variáveis para se conectar.
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: despesas_db
+    ports:
+      # Mapeia a porta 5432 do contêiner para a porta 5432 da sua máquina local.
+      # Formato: <porta_local>:<porta_do_contêiner>
+      - "5432:5432"
+    volumes:
+      # Garante que os dados do banco de dados persistam mesmo que o contêiner seja removido.
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  # Define o "volume nomeado" para persistência de dados.
+  postgres_data:
