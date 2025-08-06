@@ -1,0 +1,18 @@
+# Binários compilados
+gerenciador-despesas
+*.exe
+
+# Arquivos de configuração de ambiente
+# NUNCA versione arquivos com senhas ou chaves de API!
+.env
+
+# Pastas de configuração de IDEs/editores
+.idea/
+.vscode/
+*.swp
+
+# Arquivos de log
+*.log
+
+# Dependências do Go (embora o go mod lide com isso, é uma boa prática)
+vendor/
